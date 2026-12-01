@@ -62,6 +62,7 @@ def test_normalize_category_target_not_a_category(target):
         ("[[Category:A]]\r\n[[Category:B]]", "[[Category:A]]\r\n[[Category:B]]"),
         # Sort keys are kept as is.
         ("[[category:A_b| key ]]", "[[Category:A b| key ]]"),
+        ("[[category:A_b|{{PAGENAME}}]]", "[[Category:A b|{{PAGENAME}}]]"),
         # Categories are moved out of a line of text.
         ("Text [[Category:A]] more text", "Text\n[[Category:A]]\nmore text"),
         # Whitespace around a category is removed.
@@ -84,6 +85,11 @@ def test_normalize_category_target_not_a_category(target):
         (
             "<gallery>\nA.jpg|[[category:b]]\n</gallery>",
             "<gallery>\nA.jpg|[[Category:b]]\n</gallery>",
+        ),
+        # Categories with markup in their name are left untouched.
+        (
+            "[[Category:Videos by {{Some_tpl|A_b}}]]",
+            "[[Category:Videos by {{Some_tpl|A_b}}]]",
         ),
         # Categories in comments and nowiki tags are not real categories.
         ("<!-- [[category: a]] -->", "<!-- [[category: a]] -->"),

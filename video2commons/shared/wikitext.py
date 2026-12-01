@@ -28,8 +28,13 @@ INVALID_TITLE_CHARS = set("[]{}|<>")
 def normalize_category_target(target: str) -> str | None:
     """Normalize the target of a category link, e.g. ' category: a_b '.
 
-    Returns 'Category:a b', or None if the target isn't a category.
+    Returns 'Category:a b', or None if the target isn't a category or has
+    markup in it, e.g. a template.
     """
+    # Markup in a target is kept as is, so that it still does the same thing.
+    if INVALID_TITLE_CHARS.intersection(target):
+        return None
+
     # Category names copied from a URL are percent-encoded.
     try:
         decoded = unquote(target, errors="strict")
@@ -56,7 +61,8 @@ def normalize_categories(wikitext: str) -> str:
 
     The namespace is normalized to 'Category', underscores are replaced with
     spaces, extra whitespace is removed and each category that isn't nested in
-    a template, a tag or another link is moved to its own line.
+    a template, a tag or another link is moved to its own line. A category
+    with markup in its name, e.g. a template, is left untouched.
     """
     parsed = wikitextparser.parse(wikitext)
     toplevel_categories = []
