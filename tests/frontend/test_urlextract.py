@@ -11,8 +11,7 @@ import pytest
 import video2commons
 from video2commons.shared.wikitext import normalize_categories
 
-# Modules imported by urlextract that need a configuration, a network or
-# dependencies that aren't installed for the tests.
+# Modules imported by urlextract, stubbed to keep the tests off the network.
 STUBBED_MODULES = [
     "pywikibot",
     "yt_dlp",
