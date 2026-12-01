@@ -9,6 +9,7 @@ from unittest import mock
 import pytest
 
 import video2commons
+from video2commons.shared.wikitext import normalize_categories
 
 # Modules imported by urlextract that need a configuration, a network or
 # dependencies that aren't installed for the tests.
@@ -25,6 +26,19 @@ STUBBED_MODULES = [
     "video2commons.shared.ratelimiting",
     "video2commons.shared.yt_dlp",
 ]
+
+YOUTUBE_INFO = {
+    "id": "abcdefghijk",
+    "title": "Example video",
+    "description": "This is an example video about seals and the people who look after them.",
+    "uploader": "Example channel",
+    "uploader_url": "https://www.youtube.com/@example",
+    "upload_date": "20240102",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "webpage_url": "https://www.youtube.com/watch?v=abcdefghijk",
+    "extractor": "youtube",
+    "extractor_key": "Youtube",
+}
 
 
 @pytest.fixture
@@ -78,3 +92,17 @@ def test_do_validate_filedesc_spam_blacklist(urlextract):
 
     with pytest.raises(AssertionError, match="spam blacklist! Matches: spam.example"):
         urlextract.do_validate_filedesc("[[category:a]] https://spam.example")
+
+
+def test_normalize_leaves_dummy_desc_unchanged(urlextract):
+    filedesc = urlextract.make_dummy_desc("My video.webm")["filedesc"]
+
+    assert urlextract.DEFAULT_LICENSE in filedesc
+    assert normalize_categories(filedesc) == filedesc
+
+
+def test_normalize_leaves_youtube_desc_unchanged(urlextract):
+    info = urlextract.clean_info(YOUTUBE_INFO)
+    filedesc = urlextract.make_info_desc("video.webm", info)["filedesc"]
+
+    assert normalize_categories(filedesc) == filedesc
