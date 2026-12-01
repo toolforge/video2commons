@@ -14,8 +14,6 @@ from video2commons.shared.wikitext import normalize_categories
 # Modules imported by urlextract that need a configuration, a network or
 # dependencies that aren't installed for the tests.
 STUBBED_MODULES = [
-    "emoji",
-    "guess_language",
     "pywikibot",
     "yt_dlp",
     "video2commons.backend",
