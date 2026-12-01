@@ -24,6 +24,29 @@ CATEGORY_TARGET_RE = re.compile(r"category\s*:\s*(.+)", re.IGNORECASE)
 # yields one of them, the decoded target would break the surrounding wikitext.
 INVALID_TITLE_CHARS = set("[]{}|<>")
 
+# Cleaning up a description takes time that grows with its length, and with
+# the square of its number of links and of its nesting depth, so there are
+# limits on all three.
+MAX_BYTES = 128 * 1024
+MAX_LINKS = 500
+MAX_NESTING_DEPTH = 50
+
+NESTING_RE = re.compile(r"\{\{|\[\[|\}\}|\]\]")
+
+
+def nesting_depth(wikitext: str) -> int:
+    """Get how deep templates and links are nested in each other."""
+    depth = deepest = 0
+
+    for token in NESTING_RE.findall(wikitext):
+        if token in ("{{", "[["):
+            depth += 1
+            deepest = max(deepest, depth)
+        elif depth:
+            depth -= 1
+
+    return deepest
+
 
 def normalize_category_target(target: str) -> str | None:
     """Normalize the target of a category link, e.g. ' category: a_b '.
@@ -63,7 +86,21 @@ def normalize_categories(wikitext: str) -> str:
     spaces, extra whitespace is removed and each category that isn't nested in
     a template, a tag or another link is moved to its own line. A category
     with markup in its name, e.g. a template, is left untouched.
+
+    A description that is too long, has too many links, or nests templates or
+    links too deeply is rejected with an AssertionError.
     """
+    assert len(wikitext.encode()) <= MAX_BYTES, (
+        f"Your file description is longer than {MAX_BYTES // 1024} KB"
+    )
+    assert wikitext.count("[[") <= MAX_LINKS, (
+        f"Your file description has more than {MAX_LINKS} links"
+    )
+    assert nesting_depth(wikitext) <= MAX_NESTING_DEPTH, (
+        "Your file description nests templates or links more than "
+        f"{MAX_NESTING_DEPTH} levels deep"
+    )
+
     parsed = wikitextparser.parse(wikitext)
     toplevel_categories = []
 

@@ -91,6 +91,28 @@ def test_do_validate_filedesc_spam_blacklist(urlextract):
         urlextract.do_validate_filedesc("[[category:a]] https://spam.example")
 
 
+def test_do_validate_filedesc_rejects_long_description(urlextract):
+    with pytest.raises(AssertionError, match="longer than 128 KB"):
+        urlextract.do_validate_filedesc("a" * (128 * 1024 + 1))
+
+
+def test_do_validate_filedesc_rejects_too_many_links(urlextract):
+    with pytest.raises(AssertionError, match="more than 500 links"):
+        urlextract.do_validate_filedesc("[[Category:A]]\n" * 501)
+
+
+def test_do_validate_filedesc_rejects_deep_nesting(urlextract):
+    with pytest.raises(AssertionError, match="more than 50 levels deep"):
+        urlextract.do_validate_filedesc("{{T|" * 51 + "}}" * 51)
+
+
+def test_do_validate_filedesc_accepts_unnested_templates(urlextract):
+    mock_api(urlextract, {"parse": {"externallinks": []}})
+    filedesc = "{{T}}\n" * 51
+
+    assert urlextract.do_validate_filedesc(filedesc) == filedesc
+
+
 def test_normalize_leaves_dummy_desc_unchanged(urlextract):
     filedesc = urlextract.make_dummy_desc("My video.webm")["filedesc"]
 
