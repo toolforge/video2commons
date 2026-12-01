@@ -47,7 +47,7 @@ def test_normalize_category_target_not_a_category(target):
 @pytest.mark.parametrize(
     ("wikitext", "expected"),
     [
-        # The example from the issue.
+        # The example from issue #416.
         (
             "[[ category: a ]] [[ category: b_c]]",
             "[[Category:a]]\n[[Category:b c]]",
