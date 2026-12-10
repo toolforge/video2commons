@@ -20,7 +20,7 @@
     "gulp-rename": "^2.1.0",
     "gulp-uglify": "^3.0.2",
     "msw": "^3.0.3",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "express": "^5.3.0",
