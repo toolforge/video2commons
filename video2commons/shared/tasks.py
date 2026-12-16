@@ -82,15 +82,14 @@ def get_task_status(conn, task_id):
             if isinstance(res.result, (list, tuple)):
                 filename, wikifileurl = res.result
                 task.update({"status": "done", "url": wikifileurl, "text": filename})
-            elif isinstance(res.result, dict):
-                if res.result["type"] == "done":
-                    task.update(
-                        {
-                            "status": "done",
-                            "url": res.result["url"],
-                            "text": res.result["filename"],
-                        }
-                    )
+            elif isinstance(res.result, dict) and res.result["type"] == "done":
+                task.update(
+                    {
+                        "status": "done",
+                        "url": res.result["url"],
+                        "text": res.result["filename"],
+                    }
+                )
         elif state == "FAILURE":
             e = res.result
             text = format_exception(e) if e else res.traceback
