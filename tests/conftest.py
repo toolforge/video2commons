@@ -4,7 +4,8 @@ import os
 
 # The worker logs in to Commons only when a task runs, and the tests replace
 # the Site with a fake one. The frontend creates a Site when it is imported,
-# but only connects to Commons when it is used.
+# which sends a userinfo request to Commons without logging in. Apart from
+# that, it only connects to Commons when it is used.
 os.environ.setdefault("PYWIKIBOT_NO_USER_CONFIG", "2")
 
 from video2commons import config
