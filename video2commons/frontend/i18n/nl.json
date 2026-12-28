@@ -1,6 +1,7 @@
 {
 	"@metadata": {
 		"authors": [
+			"McDutchie",
 			"Robin van der Vliet",
 			"Siebrand"
 		]
@@ -60,9 +61,13 @@
 	"uploadRetry": "Uploadfout (opnieuw proberen, poging $1 van $2 ): $3",
 	"uploadOffline": "U bent offline. Het uploaden wordt hervat zodra u weer online bent.",
 	"uploadFailed": "Uploaden mislukt: $1",
+	"uploadInfoJson": "En de bijbehorende metagegevens van yt-dlp…",
+	"infoJsonLoaded": "De metagegevens van “$1” zijn toegevoegd. Hiermee worden de beschrijving, bron, auteur en licentie van het geüploade bestand ingevuld.",
+	"infoJsonFailed": "Kon de metagegevens niet lezen: $1",
 	"note": "Opmerking:",
 	"importantnote": "Belangrijke opmerking:",
 	"youtubewarning": "Het downloaden van YouTube-video's kan mislukken door detectie van bots. Dit gebeurt meestal wanneer de downloadlimieten van YouTube worden overschreden. Wacht in dat geval één tot twee uur voordat u het opnieuw probeert.",
+	"youtubelocaldownload": "U kunt ook {{#a}}de video naar uw computer downloaden{{/a}} met yt-dlp, en deze dan met de bijbehorende metagegevens hierheen uploaden.",
 	"notesplaylists": "Afspeellijsten worden niet correct verwerkt. Sommige sites (zoals Youku en Comedy Central) maken gebruik van multipart-video's, geïnterpreteerd als afspeellijsten, en deze worden niet correct verwerkt.",
 	"notesuncheck": "Als de mediabestanden geen video- of audiosporen bevatten, vink de selectievakjes dan af, anders mislukt het omzetten, zelfs als het een open bestand is.",
 	"notessubtitles": "Als \"{{int:importsubtitles}}\" is aangevinkt, dan worden ondertitels geïmporteerd, met uitzondering van automatisch gegenereerde ondertitels.",
@@ -78,7 +83,7 @@
 	"license-unspecified": "Niet opgegeven",
 	"allow-unlicensed": "Uploaden van inhoud toestaan met een niet-gespecificeerde licentie",
 	"license-warning": "Zorg ervoor dat u het recht hebt om alle geselecteerde inhoud uit deze afspeellijst te uploaden voordat u deze uploadt. Als u niet zeker weet welke inhoud is toegestaan op Commons, raadpleeg dan het {{#a}}licentiebeleid{{/a}} voor meer informatie.",
-	"generic-ratelimit-error": "Het bestand kan niet worden gedownload vanwege een beperking. Probeer het over 1-3 uur opnieuw.",
+	"generic-ratelimit-error": "Het bestand kan niet worden gedownload vanwege een tempobeperking. Probeer het over 1-3 uur opnieuw, of {{#a}}download het naar uw computer{{/a}} met yt-dlp en upload het dan met de bijbehorende metagegevens hierheen.",
 	"out-of-memory-error": "De server had onvoldoende geheugen tijdens het verwerken van het bestand. Probeer het later opnieuw. Als het probleem zich blijft voordoen, meld dan een bug.",
 	"segfault-error": "Er is een interne fout opgetreden tijdens het verwerken van het bestand. Probeer het opnieuw. Als het probleem zich blijft voordoen, meld dan een bug.",
 	"title-forbidden-error": "De bestandsnaam is niet toegestaan. Upload het bestand met een andere titel. Raadpleeg het {{#a}}beleid voor bestandsnamen{{/a}} voor meer informatie.",
@@ -86,7 +91,7 @@
 	"video-not-found-error": "Het bestand kan niet worden gevonden op de opgegeven URL. Maak een nieuwe taak aan met een andere URL.",
 	"output-too-large-error": "Het uitvoerbestand is te groot om naar Commons te uploaden. Bestanden groter dan 5 GiB kunnen momenteel niet worden geüpload. Zie de pagina over de {{#a}}maximale bestandsgrootte{{/a}} op Commons voor meer informatie.",
 	"task-stopped-responding": "Het conversieproces duurt langer dan verwacht en reageert niet meer. Probeer het later opnieuw.",
-	"youtube-bot-error": "De video kan niet worden gedownload vanwege een botdetectie van YouTube. Probeer het over 1-3 uur opnieuw.",
+	"youtube-bot-error": "De video kan niet worden gedownload omdat YouTube een robot gedetecteerd heeft. Probeer het over 1-3 uur opnieuw, of {{#a}}download het naar uw computer{{/a}} met yt-dlp en upload het dan met de bijbehorende metagegevens hierheen.",
 	"youtube-private-error": "De video kan niet worden gedownload van YouTube omdat deze als privé is gemarkeerd.",
-	"youtube-ratelimit-error": "De video kan niet worden gedownload van YouTube vanwege een beperking op het aantal downloads per uur. Probeer het over 1-3 uur opnieuw."
+	"youtube-ratelimit-error": "Het bestand kan niet van YouTube worden gedownload vanwege een tempobeperking. Probeer het over 1-3 uur opnieuw, of {{#a}}download het naar uw computer{{/a}} met yt-dlp en upload het dan met de bijbehorende metagegevens hierheen."
 }
